@@ -2,11 +2,11 @@
 import Search from "@lucide/astro/icons/search";
 import getReadingtime from "reading-time";
 import { SITE_TITLE } from "../config";
-import { formatPostDate } from "../util/dates";
 import { getPublishedPosts } from "../util/posts";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PostMeta from "../components/PostMeta.astro";
 
 const posts = (await getPublishedPosts()).map((post) => ({
   url: `/blog/${post.slug}`,
@@ -56,10 +56,12 @@ const posts = (await getPublishedPosts()).map((post) => ({
             <h3 class="text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {title}
             </h3>
-            <small class="flex-none">
-              <time datetime={date}>{formatPostDate(date)}</time> ·{" "}
-              {readingTime}
-            </small>
+            <PostMeta
+              date={date}
+              readingTime={readingTime}
+              iconSize={14}
+              class="flex-none"
+            />
           </div>
           <p class="mt-1 text-[0.9375rem] text-muted">{description}</p>
         </a>
