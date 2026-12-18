@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 26 208 218">
+  <!-- Silhouette of the original Quartz cat, with the eyes cut out. -->
+  <path fill-rule="evenodd" d="M70 240Q74 220 82 203Q43 187 44 155Q44 142 49 130C36 99 39 55 49 38Q52 31 59 36Q76 47 97 88Q120 84 143 88Q164 47 181 36Q188 31 191 38C201 55 204 99 191 130Q196 142 196 155Q197 187 157 203Q166 220 170 240Z
+    M63 142C63 113 104 112 104 142S63 170 63 142Z
+    M135 142C135 112 176 113 176 142S135 170 135 142Z
+    M112 158Q120 153 128 158L120 165Z"/>
+  <ellipse cx="92" cy="144" rx="6" ry="10"/>
+  <ellipse cx="148" cy="144" rx="6" ry="10"/>
+  <path fill="none" stroke="black" stroke-width="6" stroke-linecap="round"
+    d="M50 160L26 157M54 170Q38 172 26 178M58 180Q46 185 35 194M190 160L214 157M186 170Q202 172 214 178M182 180Q194 185 205 194"/>
+</svg>

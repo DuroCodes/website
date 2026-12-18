@@ -1,0 +1,27 @@
+---
+import Calendar from "@lucide/astro/icons/calendar";
+import Clock from "@lucide/astro/icons/clock";
+import { formatPostDate } from "../util/dates";
+
+interface Props {
+  date: string;
+  readingTime: string;
+  class?: string;
+  iconSize?: number;
+}
+
+const { date, readingTime, class: className, iconSize = 15 } = Astro.props;
+---
+
+<div
+  class:list={["meta flex flex-wrap items-center gap-x-3 gap-y-1", className]}
+>
+  <span class="inline-flex items-center gap-1.5">
+    <Calendar size={iconSize} aria-hidden="true" />
+    <time datetime={date}>{formatPostDate(date)}</time>
+  </span>
+  <span class="inline-flex items-center gap-1.5">
+    <Clock size={iconSize} aria-hidden="true" />
+    <span>{readingTime}</span>
+  </span>
+</div>

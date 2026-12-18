@@ -1,20 +1,19 @@
 ---
+import Search from "@lucide/astro/icons/search";
 import getReadingtime from "reading-time";
 import { SITE_TITLE } from "../config";
 import { getPublishedPosts } from "../util/posts";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { BlogPosts } from "../components/BlogPosts";
+import PostMeta from "../components/PostMeta.astro";
 
-const posts = await getPublishedPosts();
-
-const blogPosts = posts.map((post) => ({
-  frontmatter: {
-    ...post.data,
-    readingTime: getReadingtime(post.body).text,
-  },
+const posts = (await getPublishedPosts()).map((post) => ({
   url: `/blog/${post.slug}`,
+  title: post.data.title,
+  description: post.data.description,
+  date: post.data.pubDate,
+  readingTime: getReadingtime(post.body).text,
 }));
 ---
 
@@ -29,16 +28,78 @@ const blogPosts = posts.map((post) => ({
   <body>
     <Header />
     <main>
-      <h1 class="pb-4">Blog</h1>
-
-      <p>
-        I don't really write much here, as I usually write notes on my{" "}
-        <a href="https://quartz.durocodes.me/">Quartz</a> instance.
+      <h1>Blog</h1>
+      <div class="relative mb-6">
+        <Search
+          size={16}
+          class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+          aria-hidden="true"
+        />
+        <input
+          id="blog-search"
+          type="search"
+          class="block w-full rounded-md border border-transparent bg-surface py-2 pr-3 pl-9 text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+          aria-label="Search posts"
+          placeholder="Search posts…"
+        />
+      </div>
+      <p id="blog-empty" role="status" hidden>
+        No posts found. Try another search.
       </p>
-      <br />
-
-      <BlogPosts posts={blogPosts} client:load />
+      {posts.map(({ url, title, description, date, readingTime }) => (
+        <a
+          href={url}
+          class="group block border-t border-rule py-4 text-ink transition-colors last:border-b"
+          data-post={`${title} ${description}`.toLowerCase()}
+        >
+          <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4">
+            <h3 class="text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+              {title}
+            </h3>
+            <PostMeta
+              date={date}
+              readingTime={readingTime}
+              iconSize={14}
+              class="flex-none"
+            />
+          </div>
+          <p class="mt-1 text-[0.9375rem] text-muted">{description}</p>
+        </a>
+      ))}
     </main>
     <Footer />
+    <script>
+      const input = document.querySelector<HTMLInputElement>("#blog-search");
+      const empty = document.querySelector<HTMLElement>("#blog-empty");
+      const items = [...document.querySelectorAll<HTMLElement>("[data-post]")];
+
+      const filter = (raw: string) => {
+        const terms = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let visible = 0;
+
+        for (const item of items) {
+          const text = item.dataset.post ?? "";
+          const match = terms.every((term) => text.includes(term));
+          item.hidden = !match;
+          if (match) visible += 1;
+        }
+
+        if (empty) empty.hidden = visible > 0;
+      };
+
+      if (input) {
+        const initial = new URLSearchParams(location.search).get("q") ?? "";
+        input.value = initial;
+        if (initial) filter(initial);
+
+        input.addEventListener("input", () => {
+          filter(input.value);
+          const url = new URL(location.href);
+          if (input.value) url.searchParams.set("q", input.value);
+          else url.searchParams.delete("q");
+          history.replaceState(null, "", url);
+        });
+      }
+    </script>
   </body>
 </html>

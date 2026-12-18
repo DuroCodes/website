@@ -1,0 +1,19 @@
+---
+import { siDiscord } from "simple-icons";
+
+interface Props {
+  size?: number;
+}
+
+const { size = 15, ...props } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  {...props}
+>
+  <path d={siDiscord.path}></path>
+</svg>

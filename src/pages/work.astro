@@ -21,30 +21,23 @@ const stats = await loadRepoStats();
 
   <body>
     <Header />
-    <main class="text-lg text-neutral-200">
-      <h1 class="text-4xl pb-6">Work</h1>
-
-      <h2 class="text-3xl pb-4">Experience</h2>
-
-      <section class="grid grid-cols-1 gap-4 auto-cols-max pb-10">
-        {experience.map((role) => <Experience {...role} />)}
+    <main>
+      <h1>Work</h1>
+      <section class="mt-0">
+        <h2>Experience</h2>
+        <ol class="grid gap-3.5">
+          {experience.map((role) => (
+            <Experience {...role} />
+          ))}
+        </ol>
       </section>
-
-      <h2 class="text-3xl pb-4">Projects</h2>
-
-      <section
-        class="grid grid-cols-1 gap-4 auto-cols-max sm:grid-cols-2 sm:gap-3"
-      >
-        {
-          Object.entries(pinnedRepos).map(([repo, language]) => (
-            <Project
-              repo={repo}
-              description={language.description}
-              language={language.language}
-              stars={stats[repo]?.stars}
-            />
-          ))
-        }
+      <section>
+        <h2>Projects</h2>
+        <ul class="grid gap-3.5 sm:grid-cols-2">
+          {Object.entries(pinnedRepos).map(([repo, project]) => (
+            <Project repo={repo} {...project} stars={stats[repo]?.stars} />
+          ))}
+        </ul>
       </section>
     </main>
     <Footer />
@@ -59,17 +52,19 @@ const stats = await loadRepoStats();
 
         const stats = repoStats(await response.json());
 
-        document.querySelectorAll("[data-repo]").forEach((card) => {
-          const name = card.getAttribute("data-repo");
+        document.querySelectorAll("[data-repo]").forEach((project) => {
+          const name = project.getAttribute("data-repo");
           const repo = name ? stats[name] : undefined;
           if (!repo) return;
 
-          const stars = card.querySelector("[data-stars]");
+          const stars = project.querySelector("[data-stars]");
           if (stars) stars.textContent = repo.stars;
         });
       };
 
-      refreshRepoStats();
+      refreshRepoStats().catch(() => {
+        // keep the build-time counts when offline.
+      });
     </script>
   </body>
 </html>

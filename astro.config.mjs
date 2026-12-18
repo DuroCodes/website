@@ -1,20 +1,22 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import prefetch from "@astrojs/prefetch";
-import unocss from "unocss/astro";
-import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { remarkReadingTime } from "./src/util/readingTime.mjs";
-import theme from './public/syntax-theme.json';
 
 export default defineConfig({
   site: "https://www.durocodes.me",
+  prefetch: true,
   markdown: {
     extendDefaultPlugins: true,
     rehypePlugins: [rehypeAutolinkHeadings],
     remarkPlugins: [remarkReadingTime],
-    shikiConfig: { theme }
+    shikiConfig: {
+      themes: { light: "catppuccin-latte", dark: "catppuccin-mocha" },
+      defaultColor: "light",
+    },
   },
-  integrations: [unocss({ injectReset: true }), mdx(), sitemap(), prefetch(), react()]
+  vite: { plugins: [tailwindcss()] },
+  integrations: [mdx(), sitemap()],
 });

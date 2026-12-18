@@ -7,20 +7,14 @@ const parts = (value: string) => {
     throw new Error(`Expected a YYYY-MM-DD date, received ${value}`);
   }
 
-  return [Number(match[1]), Number(match[2]), Number(match[3])] as [
-    number,
-    number,
-    number,
-  ];
+  return [Number(match[1]), Number(match[2]), Number(match[3])] as const;
 };
 
-/** Calendar date in the local timezone, so the displayed day does not shift. */
 export const parsePostDate = (value: string) => {
   const [year, month, day] = parts(value);
   return new Date(year, month - 1, day);
 };
 
-/** Noon UTC, so RSS keeps the calendar day in every timezone. */
 export const rssDate = (value: string) => {
   const [year, month, day] = parts(value);
   return new Date(Date.UTC(year, month - 1, day, 12));

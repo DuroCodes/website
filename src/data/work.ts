@@ -87,13 +87,13 @@ export const experience: Experience[] = [
     company: "BlueCross BlueShield of Tennessee",
     dateRange: "Jan 2026 — May 2026",
     summary:
-      "Worked on the Payments team to help write claims processing workflows in C#, PowerShell, and SQL Server.",
+      "Owned and supported claims processing workflows on the Payments team in C#, PowerShell, and SQL Server.",
   },
   {
     title: "Full-Stack Software Engineer Intern",
     company: "Gemstone Trading",
     dateRange: "Aug 2025 — Present",
     summary:
-      "Worked directly with the founder to help build initial algorithmic trading web application, expected to launch in April 2026.",
+      "Shipped the initial algorithmic trading web application and cloud infrastructure with the founder.",
   },
 ];

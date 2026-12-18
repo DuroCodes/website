@@ -72,7 +72,7 @@ const jsonLd = JSON.stringify({
 <!-- Global Meta -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+<link rel="icon" type="image/png" href="/images/cat.png" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Meta Tags -->
@@ -88,11 +88,9 @@ const jsonLd = JSON.stringify({
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
-{
-  publishedTime && (
-    <meta property="article:published_time" content={publishedTime} />
-  )
-}
+{publishedTime && (
+  <meta property="article:published_time" content={publishedTime} />
+)}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
@@ -109,14 +107,20 @@ const jsonLd = JSON.stringify({
   href={new URL("/rss.xml", site)}
 />
 <link rel="describedby" href={new URL("/llms.txt", site)} type="text/plain" />
-{
-  markdownUrl && (
-    <link rel="alternate" type="text/markdown" href={markdownUrl} />
-  )
-}
+{markdownUrl && (
+  <link rel="alternate" type="text/markdown" href={markdownUrl} />
+)}
 <script type="application/ld+json" set:html={jsonLd} />
-
-<!-- Link Tags -->
+<script is:inline>
+  const preferred = matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+  let theme = preferred;
+  try {
+    theme = localStorage.getItem("theme") || preferred;
+  } catch {}
+  document.documentElement.setAttribute("saved-theme", theme);
+</script>
 <link
   rel="preload"
   href="/fonts/Satoshi-Variable.woff2"
@@ -124,4 +128,3 @@ const jsonLd = JSON.stringify({
   type="font/woff2"
   crossorigin
 />
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />

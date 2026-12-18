@@ -1,120 +1,293 @@
-@font-face {
-  font-family: "Satoshi-Variable";
-  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: normal;
+@import "tailwindcss";
+@custom-variant dark (&:where([saved-theme="dark"], [saved-theme="dark"] *));
+
+@theme {
+  --breakpoint-nav: 33.8125rem;
 }
 
-@font-face {
-  font-family: "Satoshi-Variable Fallback";
-  src: local("Arial");
-  font-weight: 300 900;
-  font-style: normal;
-  ascent-override: 92.36%;
-  descent-override: 21.95%;
-  line-gap-override: 9.14%;
-  size-adjust: 109.35%;
+@theme inline {
+  --font-sans: var(--body);
+  --font-mono: var(--mono);
+  --font-hack: var(--mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-copy: var(--copy);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
 }
 
-@font-face {
-  font-family: "Hack";
-  src: url("/fonts/hack-regular-subset.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+@layer base {
+  @font-face {
+    font-family: "Satoshi-Variable";
+    src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "Satoshi-Variable Fallback";
+    src: local("Arial");
+    font-weight: 300 900;
+    font-style: normal;
+    ascent-override: 92.36%;
+    descent-override: 21.95%;
+    line-gap-override: 9.14%;
+    size-adjust: 109.35%;
+  }
+
+  @font-face {
+    font-family: "Hack";
+    src: url("/fonts/hack-regular-subset.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f4f0f9;
+    --surface: rgba(194, 170, 219, 0.25);
+    --rule: #e3ddee;
+    --ink: #352a47;
+    --copy: #5e4a78;
+    --muted: #715888;
+    --accent: #9e77cf;
+    --body:
+      "Satoshi-Variable", "Satoshi-Variable Fallback", system-ui, sans-serif;
+    --heading: var(--body);
+    --mono: "Hack", ui-monospace, monospace;
+    color-scheme: light;
+  }
+
+  :root[saved-theme="dark"] {
+    --paper: #1a1521;
+    --surface: rgba(187, 143, 222, 0.15);
+    --rule: #3b3148;
+    --ink: #f0eaf5;
+    --copy: #d8cce6;
+    --muted: #af9ac5;
+    --accent: #b892e6;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 400 1rem/1.5 var(--body);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body > header,
+  main,
+  body > footer {
+    width: min(40rem, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  main {
+    padding-top: 2.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--heading);
+  }
+
+  h1,
+  h2,
+  h3,
+  strong,
+  b {
+    color: var(--ink);
+  }
+
+  h1 {
+    font: 900 clamp(2rem, 5vw, 2.25rem)/1.2 var(--heading);
+    letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 1.125rem;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  small,
+  time,
+  .meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  section {
+    margin-top: 2.5rem;
+  }
+
+  article h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  code,
+  pre {
+    font: 0.875rem/1.65 var(--mono);
+  }
+
+  code {
+    padding: 0.1rem 0.3rem;
+    background: var(--surface);
+    border-radius: 0.25rem;
+  }
+
+  pre {
+    padding: 1rem;
+    border-radius: 0.375rem;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  blockquote {
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1.25rem 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    main {
+      padding-top: 1.75rem;
+    }
+  }
 }
 
-html {
-  color-scheme: dark;
-  margin-left: calc(100vw - 100%);
-  margin-right: 0;
+@layer components {
+  .entry {
+    @apply flex items-baseline justify-between gap-4 border-t border-rule py-3 text-ink transition-colors last:border-b hover:text-accent max-[600px]:flex-col max-[600px]:gap-0;
+  }
+
+  .entry small,
+  .entry time {
+    @apply flex-none;
+  }
+
+  .work-card {
+    @apply flex h-full min-h-36 flex-col gap-2 rounded-xl border border-rule p-4 text-copy motion-safe:transition-transform motion-safe:duration-180 motion-safe:ease-out motion-safe:hover:scale-102;
+    background: color-mix(in srgb, var(--surface) 40%, var(--paper));
+  }
+
+  .prose > * + * {
+    margin-top: 0.9rem;
+  }
+
+  .prose :is(h2, h3, h4) {
+    margin: 1.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .prose h2 {
+    font-size: 1.3rem;
+  }
+
+  .prose :is(h2, h3, h4) + * {
+    margin-top: 0.5rem;
+  }
+
+  .prose :is(ul, ol) {
+    padding-left: 1.25em;
+    list-style: revert;
+  }
+
+  .prose li + li {
+    margin-top: 0.25rem;
+  }
+
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 0.375rem;
+  }
+
+  .prose :is(table, pre) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
-body {
-  --at-apply: "font-sans m-auto p-5 max-w-65ch text-(left neutral-300) bg-neutral-900 break-words leading-6 antialiased";
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-  word-wrap: break-word;
-  width: 100%;
-  font-family: "Satoshi-Variable", "Satoshi-Variable Fallback", system-ui,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-    Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+:root[saved-theme="dark"] .astro-code,
+:root[saved-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }
 
-h1 {
-  --at-apply: "font-black text-(4xl neutral-100)";
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-h2 {
-  --at-apply: "font-extrabold text-(2xl neutral-100)";
-}
-
-h3 {
-  --at-apply: "font-bold text-(xl neutral-100)";
-}
-
-.faq h3 {
-  --at-apply: "pb-1";
-}
-
-p {
-  --at-apply: "text-(neutral-300 lg)";
-}
-
-b {
-  --at-apply: "font-medium text-neutral-100";
-}
-
-a {
-  --at-apply: "text-themeMain hover:underline underline-offset-2";
-}
-
-article a {
-  --at-apply: "text-neutral-100 font-medium underline underline-offset-2";
-}
-
-textarea {
-  --at-apply: "w-full text-16px";
-}
-
-input {
-  --at-apply: "text-16px";
-}
-
-content {
-  line-height: 1.6;
-}
-
-img {
-  --at-apply: "max-w-full h-auto my-8 rounded-xl border border-neutral-800";
-}
-
-code {
-  --at-apply: "font-hack text-(sm neutral-100) bg-themeBlack p-2.5px rounded border border-neutral-800";
-}
-
-pre {
-  --at-apply: "font-hack rounded-xl border border-neutral-800 p-4 my-8 text-sm scrollbar scrollbar-w-8px scrollbar-h-8px scrollbar-thumb-color-neutral-700 scrollbar-track-color-neutral-600 scrollbar-rounded  overflow-y-auto";
-}
-
-pre > code {
-  --at-apply: "font-hack";
-  all: unset;
-}
-
-blockquote {
-  --at-apply: "rounded-xl bg-themeBlack border border-neutral-700 p-4";
-}
-
-ul {
-  --at-apply: "ml-8";
-}
-
-ul > li {
-  --at-apply: "list-disc text-lg pb-2";
-}
-
-ul > li::marker {
-  --at-apply: "text-neutral-500";
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: page-enter 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
 }
