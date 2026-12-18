@@ -217,14 +217,6 @@
     @apply flex-none;
   }
 
-  .entry h3 {
-    @apply font-medium;
-  }
-
-  .entry p {
-    @apply mt-0.5 text-[0.9375rem] text-muted;
-  }
-
   .work-card {
     @apply flex h-full min-h-36 flex-col gap-2 rounded-xl border border-rule p-4 text-copy motion-safe:transition-transform motion-safe:duration-180 motion-safe:ease-out motion-safe:hover:scale-102;
     background: color-mix(in srgb, var(--surface) 40%, var(--paper));
