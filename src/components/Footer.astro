@@ -1,6 +1,7 @@
 ---
 import FileText from "@lucide/astro/icons/file-text";
 import Mail from "@lucide/astro/icons/mail";
+import Map from "@lucide/astro/icons/map";
 import Rss from "@lucide/astro/icons/rss";
 import { PERSON } from "../config";
 import DiscordIcon from "./DiscordIcon.astro";
@@ -9,6 +10,7 @@ const links = [
   { href: `mailto:${PERSON.email}`, label: "Email", Icon: Mail },
   { href: PERSON.discord, label: "Discord", Icon: DiscordIcon },
   { href: "/rss.xml", label: "RSS", Icon: Rss },
+  { href: "/sitemap-index.xml", label: "Sitemap", Icon: Map },
   { href: "/llms.txt", label: "LLMs", Icon: FileText },
 ];
 ---
