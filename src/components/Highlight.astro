@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const content = (await Astro.slots.render("default")).trim();
+---
+
+<a
+  class="rounded bg-surface px-[0.2em] text-ink transition-colors hover:text-accent"
+  href={href}
+  set:html={content}
+/>

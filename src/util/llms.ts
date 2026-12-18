@@ -1,17 +1,16 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { CollectionEntry } from "astro:content";
+import { PERSON, SITE_URL } from "../config";
 import { experience, githubUser, pinnedRepos } from "../data/work";
 import { getPublishedPosts } from "./posts";
-
-const FALLBACK_SITE = "https://www.durocodes.me";
 
 export const pageUrl = (site: URL | undefined, pathname: string) => {
   const hasExtension = pathname.split("/").pop()?.includes(".");
   const normalized =
     pathname.endsWith("/") || hasExtension ? pathname : `${pathname}/`;
 
-  return new URL(normalized, site ?? FALLBACK_SITE).href;
+  return new URL(normalized, site ?? SITE_URL).href;
 };
 
 const markdownBody = (source: string) =>
@@ -103,8 +102,8 @@ export const llmsFullTxt = async (site: URL | undefined) => {
 
   const projectText = Object.entries(pinnedRepos)
     .map(
-      ([repo, language]) =>
-        `- [${repo}](https://github.com/${githubUser}/${repo}): ${language}`,
+      ([repo, { description, language }]) =>
+        `- [${repo}](https://github.com/${githubUser}/${repo}) (${language}): ${description}`,
     )
     .join("\n");
 
@@ -129,11 +128,11 @@ export const llmsFullTxt = async (site: URL | undefined) => {
 
 David publishes this site as Duro. He mainly works in TypeScript, Python, and Rust.
 
-- Email: david@durocodes.me
-- Discord: https://discord.com/users/283312847478325251
-- GitHub: https://github.com/durocodes
+- Email: ${PERSON.email}
+- Discord: ${PERSON.discord}
+- GitHub: ${PERSON.github}
 - Resume: ${pageUrl(site, "/resume.pdf")}
-- Last.fm: https://www.last.fm/user/duroo_
+- Last.fm: ${PERSON.lastfm}
 - Notes: https://quartz.durocodes.me/
 
 ## Home

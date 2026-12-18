@@ -1,0 +1,21 @@
+---
+import { formatPostDate } from "../util/dates";
+import { getPublishedPosts } from "../util/posts";
+
+const recent = (await getPublishedPosts()).slice(0, 3);
+---
+
+<section>
+  <div class="flex items-baseline justify-between">
+    <h2>Blog</h2>
+    <a class="text-sm text-muted transition-colors hover:text-ink" href="/blog">
+      All posts
+    </a>
+  </div>
+  {recent.map(({ slug, data }) => (
+    <a class="entry" href={`/blog/${slug}`}>
+      <span>{data.title}</span>
+      <time datetime={data.pubDate}>{formatPostDate(data.pubDate)}</time>
+    </a>
+  ))}
+</section>

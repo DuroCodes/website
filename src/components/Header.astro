@@ -1,35 +1,60 @@
 ---
-import HeaderLink from "./HeaderLink.astro";
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import { PERSON, QUARTZ_URL } from "../config";
+import Mark from "./Mark.astro";
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/blog", label: "Blog" },
+  { href: QUARTZ_URL, label: "Notes" },
+  { href: PERSON.github, label: "GitHub" },
+  { href: "/resume.pdf", label: "Résumé" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header>
-  <h2 class="text-xl pb-1 flex items-center gap-3">
-    <img
-      src="/images/avatar.jpeg"
-      alt="duro's avatar"
-      width={50}
-      height={50}
-      class="rounded-full border-none m-0 font-bold"
-    />
-    Duro
-  </h2>
-  <nav class="flex gap-3">
-    <HeaderLink href="/">Home</HeaderLink>
-    <HeaderLink href="/work">Work</HeaderLink>
-    <HeaderLink href="/blog">Blog</HeaderLink>
-    <!-- <HeaderLink href="/faq">FAQ</HeaderLink> -->
-    <HeaderLink href="https://github.com/durocodes" target="_blank">
-      GitHub
-    </HeaderLink>
-    <HeaderLink href="/resume.pdf" target="_blank">Resume</HeaderLink>
+<header class="flex items-center justify-between gap-4 pt-7 max-nav:grid max-nav:grid-cols-[repeat(5,auto)] max-nav:gap-x-1.5 max-nav:gap-y-3.5 max-nav:pt-5">
+  <a
+    class="flex items-center gap-2 font-bold tracking-tight text-ink max-nav:col-span-4 max-nav:justify-self-start"
+    href="/"
+    aria-label="Duro home"
+  >
+    <Mark />
+    duro
+  </a>
+  <nav class="flex items-center gap-5 max-nav:contents" aria-label="Main">
+    {links.map(({ href, label }) => (
+      <a
+        class="text-[0.9375rem] text-muted transition-colors hover:text-ink aria-[current=location]:text-ink max-nav:order-2"
+        href={href}
+        aria-current={isActive(href) ? "location" : undefined}
+      >
+        {label}
+      </a>
+    ))}
+    <button
+      class="-mr-1 grid cursor-pointer place-items-center justify-self-end p-1 text-muted transition-colors hover:text-ink"
+      type="button"
+      aria-label="Toggle dark mode"
+      id="theme"
+    >
+      <Moon size={17} class="dark:hidden" aria-hidden="true" />
+      <Sun size={17} class="hidden dark:block" aria-hidden="true" />
+    </button>
   </nav>
 </header>
-
-<style>
-  header {
-    margin: 0em 0 2em;
-  }
-  h2 {
-    margin: 0.5em 0;
-  }
-</style>
+<script>
+  document.querySelector("#theme")?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("saved-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("saved-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // storge might be disabled
+    }
+  });
+</script>

@@ -7,17 +7,11 @@ pubDate: "2023-01-24"
 
 JavaScript is one of the most popular programming languages, and it is undisputedly the best programming language for the web.
 
-<br />
-
 However, with JavaScript there are a few glaring flaws.
 One of the major issues is the absence of type checking makes large codebases a pain to use.
 TypeScript addresses this problem, and makes JavaScript a better language for everyone.
 
-<br />
-
 ## The Bad of JavaScript
-
-<br />
 
 Let's take this very simple JavaScript function, `add` that adds two numbers and returns the sum:
 
@@ -30,8 +24,6 @@ add(1, "2"); // 12...
 
 As you can see, it's possible to pass **anything** to this function. This can cause a lot of issues when the code is more complicated than just adding two numbers.
 
-<br />
-
 For example, if you had a function that is supposed to only take in a `User` object, you may write something like this:
 
 ```js
@@ -42,15 +34,9 @@ function greetUser(user) {
 
 This looks okay, until you realize that you can pass in **any value** to the function, including strings, numbers, etc.
 
-<br />
-
 ## TypeScript Conversion
 
-<br />
-
 Let's address the issues with the code, using TypeScript.
-
-<br />
 
 The first example, where you are supposed to add two numbers would look like this:
 
@@ -60,15 +46,9 @@ const add = (a: number, b: number) => a + b;
 
 To some JavaScript users, this may look a bit verbose, so let's break this function down piece by piece.
 
-<br />
-
 TypeScript adds the `number` type, and in this example, we're specifying that both `a` and `b` have to be numbers, simple enough.
 
-<br />
-
 The second example is a bit more complicated. While we can use inline types for the `User` type, we should probably put it in it's own type for re-usability.
-
-<br />
 
 You can make an object type with the following syntax:
 
@@ -97,10 +77,6 @@ function greetUser(user: User) {
 
 ## Conclusion
 
-<br />
-
 Overall, switching to TypeScript is a great decision in my opinion. Once you switch to TypeScript, it's hard going back to JavaScript because of the great features TypeScript provides.
-
-<br />
 
 You can view more about TypeScript on [their website](https://typescriptlang.org).

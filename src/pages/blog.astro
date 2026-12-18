@@ -1,20 +1,18 @@
 ---
 import getReadingtime from "reading-time";
 import { SITE_TITLE } from "../config";
+import { formatPostDate } from "../util/dates";
 import { getPublishedPosts } from "../util/posts";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { BlogPosts } from "../components/BlogPosts";
 
-const posts = await getPublishedPosts();
-
-const blogPosts = posts.map((post) => ({
-  frontmatter: {
-    ...post.data,
-    readingTime: getReadingtime(post.body).text,
-  },
+const posts = (await getPublishedPosts()).map((post) => ({
   url: `/blog/${post.slug}`,
+  title: post.data.title,
+  description: post.data.description,
+  date: post.data.pubDate,
+  readingTime: getReadingtime(post.body).text,
 }));
 ---
 
@@ -29,16 +27,66 @@ const blogPosts = posts.map((post) => ({
   <body>
     <Header />
     <main>
-      <h1 class="pb-4">Blog</h1>
-
-      <p>
-        I don't really write much here, as I usually write notes on my{" "}
-        <a href="https://quartz.durocodes.me/">Quartz</a> instance.
+      <h1>Blog</h1>
+      <input
+        id="blog-search"
+        type="search"
+        class="mt-8 mb-5 block w-full rounded-md border border-transparent bg-surface px-3 py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+        aria-label="Search posts"
+        placeholder="Search posts…"
+      />
+      <p id="blog-empty" role="status" hidden>
+        No posts found. Try another search.
       </p>
-      <br />
-
-      <BlogPosts posts={blogPosts} client:load />
+      {posts.map(({ url, title, description, date, readingTime }) => (
+        <a
+          href={url}
+          class="entry"
+          data-post={`${title} ${description}`.toLowerCase()}
+        >
+          <div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+          <small>
+            <time datetime={date}>{formatPostDate(date)}</time> · {readingTime}
+          </small>
+        </a>
+      ))}
     </main>
     <Footer />
+    <script>
+      const input = document.querySelector<HTMLInputElement>("#blog-search");
+      const empty = document.querySelector<HTMLElement>("#blog-empty");
+      const items = [...document.querySelectorAll<HTMLElement>("[data-post]")];
+
+      const filter = (raw: string) => {
+        const terms = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let visible = 0;
+
+        for (const item of items) {
+          const text = item.dataset.post ?? "";
+          const match = terms.every((term) => text.includes(term));
+          item.hidden = !match;
+          if (match) visible += 1;
+        }
+
+        if (empty) empty.hidden = visible > 0;
+      };
+
+      if (input) {
+        const initial = new URLSearchParams(location.search).get("q") ?? "";
+        input.value = initial;
+        if (initial) filter(initial);
+
+        input.addEventListener("input", () => {
+          filter(input.value);
+          const url = new URL(location.href);
+          if (input.value) url.searchParams.set("q", input.value);
+          else url.searchParams.delete("q");
+          history.replaceState(null, "", url);
+        });
+      }
+    </script>
   </body>
 </html>
