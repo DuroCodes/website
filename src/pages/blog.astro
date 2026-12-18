@@ -1,4 +1,5 @@
 ---
+import Search from "@lucide/astro/icons/search";
 import getReadingtime from "reading-time";
 import { SITE_TITLE } from "../config";
 import { formatPostDate } from "../util/dates";
@@ -28,13 +29,20 @@ const posts = (await getPublishedPosts()).map((post) => ({
     <Header />
     <main>
       <h1>Blog</h1>
-      <input
-        id="blog-search"
-        type="search"
-        class="mb-6 block w-full rounded-md border border-transparent bg-surface px-3 py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none"
-        aria-label="Search posts"
-        placeholder="Search posts…"
-      />
+      <div class="relative mb-6">
+        <Search
+          size={16}
+          class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+          aria-hidden="true"
+        />
+        <input
+          id="blog-search"
+          type="search"
+          class="block w-full rounded-md border border-transparent bg-surface py-2 pr-3 pl-9 text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+          aria-label="Search posts"
+          placeholder="Search posts…"
+        />
+      </div>
       <p id="blog-empty" role="status" hidden>
         No posts found. Try another search.
       </p>
