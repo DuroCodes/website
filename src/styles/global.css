@@ -3,9 +3,17 @@
 
 @theme {
   --breakpoint-nav: 33.8125rem;
+
+  @keyframes meter {
+    from {
+      transform: scaleY(var(--meter-min, 0.7));
+    }
+  }
 }
 
 @theme inline {
+  --animate-playing: meter 650ms var(--bar-delay, 0s) infinite alternate;
+  --animate-meter: meter 1.6s var(--bar-delay, 0s) infinite alternate;
   --font-sans: var(--body);
   --font-mono: var(--mono);
   --font-hack: var(--mono);
@@ -56,7 +64,6 @@
     --accent: #9e77cf;
     --body:
       "Satoshi-Variable", "Satoshi-Variable Fallback", system-ui, sans-serif;
-    --heading: var(--body);
     --mono: "Hack", ui-monospace, monospace;
     color-scheme: light;
   }
@@ -73,29 +80,17 @@
   }
 
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--copy);
-    font: 400 1rem/1.5 var(--body);
-    overflow-wrap: break-word;
-    -webkit-font-smoothing: antialiased;
+    @apply bg-paper font-sans text-base wrap-break-word text-copy antialiased;
   }
 
   body > header,
   main,
   body > footer {
-    width: min(40rem, 100% - 2.5rem);
-    margin-inline: auto;
+    @apply mx-auto w-[calc(100%-2.5rem)] max-w-160;
   }
 
   main {
-    padding-top: 2.5rem;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--heading);
+    @apply pt-10 max-[600px]:pt-7;
   }
 
   h1,
@@ -103,169 +98,117 @@
   h3,
   strong,
   b {
-    color: var(--ink);
+    @apply text-ink;
   }
 
   h1 {
-    font: 900 clamp(2rem, 5vw, 2.25rem)/1.2 var(--heading);
-    letter-spacing: -0.025em;
-    margin-bottom: 1.5rem;
-    text-wrap: balance;
+    @apply mb-6 text-[clamp(2rem,5vw,2.25rem)] leading-[1.2] font-black tracking-tight text-balance;
   }
 
   h2 {
-    font-size: 1.5rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
+    @apply mb-4 text-2xl leading-normal font-extrabold;
   }
 
   h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    @apply text-xl leading-normal font-bold;
   }
 
   p {
-    font-size: 1.125rem;
+    @apply text-lg leading-normal;
   }
 
   p + p {
-    margin-top: 1rem;
+    @apply mt-4;
   }
 
   a {
-    color: var(--accent);
-    text-decoration: none;
+    @apply text-accent;
   }
 
   small,
-  time,
-  .meta {
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
+  time {
+    @apply text-sm leading-normal text-muted tabular-nums;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    @apply bg-accent/20;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  section {
-    margin-top: 2.5rem;
-  }
-
-  article h1 {
-    margin-bottom: 0.5rem;
+    @apply rounded-xs outline-2 outline-offset-3 outline-accent;
   }
 
   code,
   pre {
-    font: 0.875rem/1.65 var(--mono);
+    @apply font-mono text-sm leading-[1.65];
   }
 
   code {
-    padding: 0.1rem 0.3rem;
-    background: var(--surface);
-    border-radius: 0.25rem;
+    @apply rounded bg-surface px-[0.3rem] py-[0.1rem];
   }
 
   pre {
-    padding: 1rem;
-    border-radius: 0.375rem;
+    @apply rounded-md p-4;
   }
 
   pre code {
-    background: none;
-    padding: 0;
+    @apply bg-transparent p-0;
   }
 
   blockquote {
-    padding-left: 1rem;
-    border-left: 2px solid var(--rule);
-    color: var(--muted);
+    @apply border-l-2 border-rule pl-4 text-muted;
   }
 
   hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin: 1.25rem 0;
-  }
-
-  [hidden] {
-    display: none !important;
-  }
-
-  @media (max-width: 600px) {
-    main {
-      padding-top: 1.75rem;
-    }
+    @apply my-5 border-rule;
   }
 }
 
 @layer components {
-  .entry {
-    @apply flex items-baseline justify-between gap-4 border-t border-rule py-3 text-ink transition-colors last:border-b hover:text-accent max-[600px]:flex-col max-[600px]:gap-0;
-  }
-
-  .entry small,
-  .entry time {
-    @apply flex-none;
-  }
-
   .work-card {
     @apply flex h-full min-h-36 flex-col gap-2 rounded-xl border border-rule p-4 text-copy motion-safe:transition-transform motion-safe:duration-180 motion-safe:ease-out motion-safe:hover:scale-102;
     background: color-mix(in srgb, var(--surface) 40%, var(--paper));
   }
 
-  .prose > * + * {
-    margin-top: 0.9rem;
-  }
+  .prose {
+    > * + * {
+      @apply mt-[0.9rem];
+    }
 
-  .prose :is(h2, h3, h4) {
-    margin: 1.5rem 0 0;
-    font-size: 1.125rem;
-    line-height: 1.35;
-    font-weight: 700;
-  }
+    :is(h2, h3, h4) {
+      @apply mt-6 mb-0 text-lg leading-[1.35] font-bold;
+    }
 
-  .prose h2 {
-    font-size: 1.3rem;
-  }
+    h2 {
+      @apply text-[1.3rem];
+    }
 
-  .prose :is(h2, h3, h4) + * {
-    margin-top: 0.5rem;
-  }
+    :is(h2, h3, h4) + * {
+      @apply mt-2;
+    }
 
-  .prose :is(ul, ol) {
-    padding-left: 1.25em;
-    list-style: revert;
-  }
+    ul,
+    ol {
+      @apply pl-[1.25em];
+      list-style: revert;
+    }
 
-  .prose li + li {
-    margin-top: 0.25rem;
-  }
+    li + li {
+      @apply mt-1;
+    }
 
-  .prose a {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+    a {
+      @apply underline underline-offset-[0.15em];
+    }
 
-  .prose img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-inline: auto;
-    border-radius: 0.375rem;
-  }
+    img {
+      @apply mx-auto rounded-md;
+    }
 
-  .prose :is(table, pre) {
-    display: block;
-    overflow-x: auto;
+    table,
+    pre {
+      @apply block overflow-x-auto;
+    }
   }
 }
 
@@ -273,21 +216,4 @@
 :root[saved-theme="dark"] .astro-code span {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  main {
-    animation: page-enter 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
 }

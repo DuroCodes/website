@@ -69,37 +69,44 @@ const posts = (await getPublishedPosts()).map((post) => ({
     </main>
     <Footer />
     <script>
-      const input = document.querySelector<HTMLInputElement>("#blog-search");
-      const empty = document.querySelector<HTMLElement>("#blog-empty");
-      const items = [...document.querySelectorAll<HTMLElement>("[data-post]")];
+      document.addEventListener("astro:page-load", () => {
+        const input = document.querySelector<HTMLInputElement>("#blog-search");
+        if (!input) return;
 
-      const filter = (raw: string) => {
-        const terms = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        let visible = 0;
+        const empty = document.querySelector<HTMLElement>("#blog-empty");
+        const items = [
+          ...document.querySelectorAll<HTMLElement>("[data-post]"),
+        ];
 
-        for (const item of items) {
-          const text = item.dataset.post ?? "";
-          const match = terms.every((term) => text.includes(term));
-          item.hidden = !match;
-          if (match) visible += 1;
-        }
+        const filter = (raw: string) => {
+          const terms = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          let visible = 0;
 
-        if (empty) empty.hidden = visible > 0;
-      };
+          for (const item of items) {
+            const text = item.dataset.post ?? "";
+            const match = terms.every((term) => text.includes(term));
 
-      if (input) {
+            item.hidden = !match;
+            if (match) visible += 1;
+          }
+
+          if (empty) empty.hidden = visible > 0;
+        };
+
         const initial = new URLSearchParams(location.search).get("q") ?? "";
         input.value = initial;
         if (initial) filter(initial);
 
         input.addEventListener("input", () => {
           filter(input.value);
+
           const url = new URL(location.href);
           if (input.value) url.searchParams.set("q", input.value);
           else url.searchParams.delete("q");
+
           history.replaceState(null, "", url);
         });
-      }
+      });
     </script>
   </body>
 </html>

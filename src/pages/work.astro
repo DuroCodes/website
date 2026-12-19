@@ -5,7 +5,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Project from "../components/Project.astro";
 import Experience from "../components/Experience.astro";
-import { experience, loadRepoStats, pinnedRepos } from "../data/work";
+import { loadRepoStats } from "../util/github";
+import { experience, pinnedRepos } from "../data/work";
 
 const stats = await loadRepoStats();
 ---
@@ -23,7 +24,7 @@ const stats = await loadRepoStats();
     <Header />
     <main>
       <h1>Work</h1>
-      <section class="mt-0">
+      <section>
         <h2>Experience</h2>
         <ol class="grid gap-3.5">
           {experience.map((role) => (
@@ -31,39 +32,32 @@ const stats = await loadRepoStats();
           ))}
         </ol>
       </section>
-      <section>
+      <section class="mt-10">
         <h2>Projects</h2>
         <ul class="grid gap-3.5 sm:grid-cols-2">
           {Object.entries(pinnedRepos).map(([repo, project]) => (
-            <Project repo={repo} {...project} stars={stats[repo]?.stars} />
+            <Project repo={repo} {...project} stars={stats.get(repo)} />
           ))}
         </ul>
       </section>
     </main>
     <Footer />
     <script>
-      import { githubReposUrl, repoStats } from "../data/work";
+      import { loadRepoStats } from "../util/github";
 
-      const refreshRepoStats = async () => {
-        const response = await fetch(githubReposUrl, {
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!response.ok) return;
+      document.addEventListener("astro:page-load", async () => {
+        const projects = document.querySelectorAll<HTMLElement>("[data-repo]");
+        if (!projects.length) return;
 
-        const stats = repoStats(await response.json());
+        const stats = await loadRepoStats();
 
-        document.querySelectorAll("[data-repo]").forEach((project) => {
-          const name = project.getAttribute("data-repo");
-          const repo = name ? stats[name] : undefined;
-          if (!repo) return;
-
+        projects.forEach((project) => {
+          const count = stats.get(project.dataset.repo ?? "");
           const stars = project.querySelector("[data-stars]");
-          if (stars) stars.textContent = repo.stars;
-        });
-      };
+          if (!stars || count === undefined) return;
 
-      refreshRepoStats().catch(() => {
-        // keep the build-time counts when offline.
+          stars.textContent = count;
+        });
       });
     </script>
   </body>

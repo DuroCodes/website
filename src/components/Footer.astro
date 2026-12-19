@@ -15,18 +15,18 @@ const links = [
 ];
 ---
 
-<footer class="mt-8 pb-8 text-sm">
+<footer class="mt-4 pb-8 text-sm">
   <nav
-    class="flex flex-wrap items-center gap-x-4 gap-y-2"
+    class="flex items-center justify-between max-[360px]:text-xs max-[390px]:text-[13px] sm:justify-center sm:gap-4"
     aria-label="Footer links"
   >
     {links.map(({ href, label, Icon }) => (
       <a
-        class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-ink"
+        class="inline-flex items-center gap-1 sm:gap-1.5 max-sm:min-h-9 text-muted transition-colors hover:text-ink"
         href={href}
       >
-        <Icon size={15} aria-hidden="true" />
-        {label}
+        <Icon class="max-[360px]:size-3" size={15} aria-hidden="true" />
+        <span class="max-[320px]:sr-only">{label}</span>
       </a>
     ))}
   </nav>

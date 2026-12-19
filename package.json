@@ -20,7 +20,8 @@
     "mdast-util-to-string": "^4.0.0",
     "reading-time": "^1.5.0",
     "rehype-autolink-headings": "^7.1.0",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.41.0",
+    "zod": "4"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

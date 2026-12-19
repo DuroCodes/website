@@ -5,6 +5,7 @@ description: "full-stack software engineer"
 ---
 
 import Highlight from "../components/Highlight.astro";
+import LastPlayed from "../components/LastPlayed.astro";
 import RecentPosts from "../components/RecentPosts.astro";
 import { PERSON } from "../config";
 
@@ -15,5 +16,7 @@ I go by Duro online. I study computer science at East Tennessee State University
 Outside of that, I like to tinker with electronics, like <Highlight href="/blog/lily58-build">keyboards</Highlight>, play Minecraft, and <Highlight href={PERSON.lastfm}>listen to music</Highlight>.
 
 Reach me on Discord at <Highlight href={PERSON.discord}>\_duro</Highlight> or email <Highlight href={`mailto:${PERSON.email}`}>{PERSON.email}</Highlight>.
+
+<LastPlayed />
 
 <RecentPosts />
