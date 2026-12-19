@@ -6,7 +6,6 @@ export interface Experience {
 }
 
 export const githubUser = "DuroCodes";
-export const githubReposUrl = `https://api.github.com/users/${githubUser}/repos?per_page=100&type=owner`;
 
 export const pinnedRepos = {
   spongebin: {
@@ -36,50 +35,6 @@ export const pinnedRepos = {
     language: "Rust",
   },
 } as const;
-
-export const repoStats = (body: unknown) => {
-  if (!Array.isArray(body)) return {};
-
-  return Object.fromEntries(
-    body.flatMap((repo) => {
-      if (
-        typeof repo !== "object" ||
-        repo === null ||
-        !("name" in repo) ||
-        typeof repo.name !== "string" ||
-        !("stargazers_count" in repo) ||
-        typeof repo.stargazers_count !== "number"
-      ) {
-        return [];
-      }
-
-      return [
-        [
-          repo.name,
-          {
-            stars: String(repo.stargazers_count),
-          },
-        ],
-      ];
-    }),
-  );
-};
-
-export const loadRepoStats = async () => {
-  try {
-    const response = await fetch(githubReposUrl, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "durocodes-website",
-      },
-    });
-    if (!response.ok) return {};
-
-    return repoStats(await response.json());
-  } catch {
-    return {};
-  }
-};
 
 export const experience: Experience[] = [
   {

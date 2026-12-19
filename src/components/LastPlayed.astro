@@ -1,0 +1,88 @@
+---
+import Headphones from "@lucide/astro/icons/headphones";
+import { PERSON } from "../config";
+---
+
+<last-played
+  class="contents"
+  data-user={new URL(PERSON.lastfm).pathname.split("/").pop()}
+>
+  <a
+    href={PERSON.lastfm}
+    class="group data-playing:[--meter-min:0.35] mt-6 flex w-fit max-w-full items-center gap-3 text-sm"
+  >
+    <span class="relative isolate grid size-11 shrink-0 place-items-center rounded bg-surface text-muted">
+      <Headphones size={18} aria-hidden="true" />
+      <img
+        hidden
+        alt=""
+        class="absolute inset-0 size-full rounded object-cover"
+      />
+    </span>
+    <span class="min-w-0">
+      <span class="flex items-center gap-1.5 text-xs text-muted">
+        <span
+          class="flex h-3 items-center gap-0.5 text-accent"
+          aria-hidden="true"
+        >
+          {[
+            "h-1.5",
+            "h-3 [--bar-delay:-400ms]",
+            "h-[9px] [--bar-delay:-200ms]",
+            "h-[5px] [--bar-delay:-550ms]",
+          ].map((bar) => (
+            <span
+              class:list={[
+                "w-0.5 rounded-full bg-current motion-safe:animate-meter motion-safe:group-data-playing:animate-playing",
+                bar,
+              ]}
+            />
+          ))}
+        </span>
+        <span class="group-data-playing:hidden">Last played</span>
+        <span class="hidden group-data-playing:inline">Playing now</span>
+      </span>
+      <span class="block truncate text-ink group-hover:underline underline-offset-4">
+        <strong class="font-semibold">View on Last.fm ↗</strong>
+        <span data-artist class="text-muted"></span>
+      </span>
+    </span>
+  </a>
+</last-played>
+
+<script>
+  import { getLastTrack } from "../util/lastfm";
+
+  class LastPlayed extends HTMLElement {
+    async connectedCallback() {
+      const { user } = this.dataset;
+      if (!user) return;
+
+      const link = this.querySelector("a");
+      const title = this.querySelector("strong");
+      const artist = this.querySelector("[data-artist]");
+      if (!link || !title || !artist) return;
+
+      const track = await getLastTrack(user);
+      if (!track) return;
+
+      link.toggleAttribute("data-playing", track.playing);
+      link.href = track.url ?? link.href;
+      link.title = `${track.name} — ${track.artist}`;
+
+      title.textContent = track.name;
+      artist.textContent = ` — ${track.artist}`;
+
+      const image = this.querySelector("img");
+      if (!image || !track.cover) return;
+
+      image.onload = () => {
+        image.hidden = false;
+      };
+
+      image.src = track.cover;
+    }
+  }
+
+  customElements.define("last-played", LastPlayed);
+</script>

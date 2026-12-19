@@ -5,7 +5,7 @@ import { getPublishedPosts } from "../util/posts";
 const recent = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<section>
+<section class="mt-6">
   <div class="mb-4 flex items-baseline justify-between">
     <h2 class="mb-0">Blog</h2>
     <a class="text-sm text-muted transition-colors hover:text-ink" href="/blog">
@@ -13,9 +13,14 @@ const recent = (await getPublishedPosts()).slice(0, 3);
     </a>
   </div>
   {recent.map(({ slug, data }) => (
-    <a class="entry" href={`/blog/${slug}`}>
+    <a
+      class="flex items-baseline justify-between gap-4 border-t border-rule py-3 text-ink transition-colors last:border-b hover:text-accent max-[600px]:flex-col max-[600px]:gap-0"
+      href={`/blog/${slug}`}
+    >
       <span>{data.title}</span>
-      <time datetime={data.pubDate}>{formatPostDate(data.pubDate)}</time>
+      <time class="flex-none" datetime={data.pubDate}>
+        {formatPostDate(data.pubDate)}
+      </time>
     </a>
   ))}
 </section>

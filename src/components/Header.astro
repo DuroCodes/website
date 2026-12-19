@@ -16,23 +16,23 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 max-nav:pt-5">
+<header class="flex items-center justify-between pt-6 max-nav:gap-3 max-nav:border-b max-nav:border-rule/70 max-nav:pt-5 max-nav:pb-3 max-[375px]:gap-2">
   <a
     class="flex items-center gap-2 font-bold tracking-tight text-ink"
     href="/"
     aria-label="Duro home"
   >
     <Mark />
-    duro
+    <span class="max-nav:hidden">duro</span>
   </a>
   <div class="flex items-center gap-5 max-nav:contents">
     <nav
-      class="flex flex-wrap items-center gap-x-5 gap-y-2 max-nav:order-3 max-nav:w-full max-nav:gap-x-4 max-nav:border-b max-nav:border-rule/70 max-nav:pb-3"
+      class="flex items-center gap-5 max-nav:flex-1 max-nav:justify-evenly max-nav:gap-1"
       aria-label="Main"
     >
       {links.map(({ href, label }) => (
         <a
-          class="text-[0.9375rem] text-muted transition-colors hover:text-ink aria-[current=location]:text-ink"
+          class="text-[0.9375rem] max-nav:text-sm max-[375px]:text-xs text-muted transition-colors hover:text-ink aria-[current=location]:text-ink"
           href={href}
           aria-current={isActive(href) ? "location" : undefined}
         >
@@ -41,7 +41,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       ))}
     </nav>
     <button
-      class="-mr-1 grid cursor-pointer place-items-center p-1 text-muted transition-colors hover:text-ink max-nav:order-2"
+      class="-mr-1 grid cursor-pointer place-items-center p-1 text-muted transition-colors hover:text-ink"
       type="button"
       aria-label="Toggle dark mode"
       id="theme"
@@ -52,14 +52,17 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   </div>
 </header>
 <script>
-  document.querySelector("#theme")?.addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.getAttribute("saved-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("saved-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* Storage may be disabled. */
-    }
+  document.addEventListener("astro:page-load", () => {
+    document.querySelector("#theme")?.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next =
+        root.getAttribute("saved-theme") === "dark" ? "light" : "dark";
+
+      root.setAttribute("saved-theme", next);
+
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+    });
   });
 </script>
