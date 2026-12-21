@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+}
+
+const { src, ...props } = Astro.props;
+const width = typeof src === "string" ? 0 : Math.min(src.width, 1280);
+---
+
+{typeof src === "string" ? (
+  <img src={src} {...props} />
+) : (
+  <Image
+    {...props}
+    src={src}
+    width={width}
+    widths={[360, 640, 960].filter((w) => w < width).concat(width)}
+    sizes="(max-width: 680px) calc(100vw - 2.5rem), 640px"
+    format="webp"
+    quality={82}
+  />
+)}

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import type { ImageMetadata } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { PERSON, SITE_URL } from "../config";
 import { experience, githubUser, pinnedRepos } from "../data/work";
@@ -13,8 +14,23 @@ export const pageUrl = (site: URL | undefined, pathname: string) => {
   return new URL(normalized, site ?? SITE_URL).href;
 };
 
+// Markdown exports bypass the MDX renderer, so resolve local images to public URLs.
+const blogImages = import.meta.glob<ImageMetadata>("../assets/blog/*", {
+  eager: true,
+  import: "default",
+});
+
 const markdownBody = (source: string) =>
   source
+    .replace(
+      /!\[([^\]]*)\]\(\.\.\/(\.\.\/assets\/blog\/[^)]+)\)/g,
+      (match, alt, path) => {
+        const image = blogImages[path];
+        return image
+          ? `![${alt}](${new URL(image.src, SITE_URL).href})`
+          : match;
+      },
+    )
     .replace(/<br\s*\/?>/gi, "\n\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
