@@ -76,37 +76,23 @@ const jsonLd = JSON.stringify({
 <link rel="icon" type="image/png" href="/images/cat.png" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- A reload can interrupt scrollend. Update history before Astro restores the position. -->
+<!-- Keep font swaps from shifting the restored reading position. -->
 <script is:inline>
-  (() => {
-    const key = "blog-scroll";
-    try {
-      const saved = sessionStorage.getItem(key);
-      sessionStorage.removeItem(key);
-      if (
-        saved &&
-        performance.getEntriesByType("navigation")[0]?.type === "reload"
-      ) {
-        const { url, x, y } = JSON.parse(saved);
-        if (url === location.href && history.state) {
-          history.replaceState(
-            { ...history.state, scrollX: x, scrollY: y },
-            "",
-          );
-        }
-      }
-    } catch {}
-
-    window.addEventListener("pagehide", () => {
-      if (!location.pathname.startsWith("/blog/")) return;
-      try {
-        sessionStorage.setItem(
-          key,
-          JSON.stringify({ url: location.href, x: scrollX, y: scrollY }),
-        );
-      } catch {}
-    });
-  })();
+  if (
+    document.readyState === "loading" &&
+    location.pathname.startsWith("/blog/") &&
+    performance.getEntriesByType("navigation")[0]?.type === "reload"
+  ) {
+    document.documentElement.style.overflowAnchor = "none";
+    document.addEventListener(
+      "DOMContentLoaded",
+      async () => {
+        await document.fonts.ready;
+        document.documentElement.style.removeProperty("overflow-anchor");
+      },
+      { once: true },
+    );
+  }
 </script>
 <ClientRouter />
 
