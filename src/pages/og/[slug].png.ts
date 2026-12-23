@@ -24,7 +24,8 @@ export const GET = async ({
   const png = await renderOgImage({
     title: post.data.title,
     subtitle: post.data.description,
-    meta: [date, readingTime],
+    date,
+    readingTime,
   });
 
   return new Response(png, {

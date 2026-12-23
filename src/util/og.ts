@@ -21,17 +21,43 @@ const loadAssets = async () => {
 let assetsPromise: ReturnType<typeof loadAssets> | undefined;
 const getAssets = () => (assetsPromise ??= loadAssets());
 
+const metaItem = (label: string, pathData: string) => ({
+  type: "div",
+  props: {
+    style: { display: "flex", alignItems: "center", gap: "8px" },
+    children: [
+      {
+        type: "svg",
+        props: {
+          width: 22,
+          height: 22,
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "#b892e6",
+          strokeWidth: 2,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          children: { type: "path", props: { d: pathData } },
+        },
+      },
+      { type: "span", props: { children: label } },
+    ],
+  },
+});
+
 interface OgOptions {
   title: string;
   subtitle?: string;
-  meta?: string[];
+  date: string;
+  readingTime: string;
   titleSize?: number;
 }
 
 export const renderOgImage = async ({
   title,
   subtitle,
-  meta,
+  date,
+  readingTime,
   titleSize,
 }: OgOptions) => {
   const { satoshi, hack, catDataUri } = await getAssets();
@@ -68,38 +94,29 @@ export const renderOgImage = async ({
                 gap: "18px",
               },
               children: [
-                meta &&
-                  meta.length > 0 && {
-                    type: "div",
-                    props: {
-                      style: {
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        fontFamily: "Hack",
-                        fontSize: "20px",
-                        color: "#b892e6",
-                      },
-                      children: meta.flatMap((part, index) =>
-                        index === 0
-                          ? [{ type: "span", props: { children: part } }]
-                          : [
-                              {
-                                type: "div",
-                                props: {
-                                  style: {
-                                    width: "5px",
-                                    height: "5px",
-                                    borderRadius: "9999px",
-                                    backgroundColor: "#b892e6",
-                                  },
-                                },
-                              },
-                              { type: "span", props: { children: part } },
-                            ],
-                      ),
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "20px",
+                      fontFamily: "Hack",
+                      fontSize: "20px",
+                      color: "#b892e6",
                     },
+                    children: [
+                      metaItem(
+                        date,
+                        "M8 2v3M16 2v3M3 9h18M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+                      ),
+                      metaItem(
+                        readingTime,
+                        "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM12 6v6l4 2",
+                      ),
+                    ],
                   },
+                },
                 {
                   type: "div",
                   props: {
