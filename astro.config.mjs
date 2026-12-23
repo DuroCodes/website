@@ -6,7 +6,7 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { remarkReadingTime } from "./src/util/readingTime.mjs";
 
 export default defineConfig({
-  site: "https://www.durocodes.me",
+  site: "https://durocodes.me",
   prefetch: true,
   markdown: {
     extendDefaultPlugins: true,

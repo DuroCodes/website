@@ -1,6 +1,6 @@
 export const SITE_TITLE = "duro •";
 export const SITE_DESCRIPTION = "full-stack software engineer";
-export const SITE_URL = "https://www.durocodes.me";
+export const SITE_URL = "https://durocodes.me";
 
 export const QUARTZ_URL =
   process.env.PUBLIC_QUARTZ_URL ||
