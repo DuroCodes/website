@@ -1,4 +1,4 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { parsePostDate } from "./dates";
 
 export const getPublishedPosts = async () => {
@@ -9,4 +9,14 @@ export const getPublishedPosts = async () => {
       parsePostDate(b.data.pubDate).valueOf() -
       parsePostDate(a.data.pubDate).valueOf(),
   );
+};
+
+export const getPostReadingTime = async (post: CollectionEntry<"blog">) => {
+  const { remarkPluginFrontmatter } = await post.render();
+  const { readingTime } = remarkPluginFrontmatter;
+  if (typeof readingTime !== "string") {
+    throw new Error(`Missing reading time for ${post.slug}`);
+  }
+
+  return readingTime;
 };

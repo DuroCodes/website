@@ -1,20 +1,21 @@
 ---
 import Search from "@lucide/astro/icons/search";
-import getReadingtime from "reading-time";
 import { SITE_TITLE } from "../config";
-import { getPublishedPosts } from "../util/posts";
+import { getPostReadingTime, getPublishedPosts } from "../util/posts";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PostMeta from "../components/PostMeta.astro";
 
-const posts = (await getPublishedPosts()).map((post) => ({
-  url: `/blog/${post.slug}`,
-  title: post.data.title,
-  description: post.data.description,
-  date: post.data.pubDate,
-  readingTime: getReadingtime(post.body).text,
-}));
+const posts = await Promise.all(
+  (await getPublishedPosts()).map(async (post) => ({
+    url: `/blog/${post.slug}`,
+    title: post.data.title,
+    description: post.data.description,
+    date: post.data.pubDate,
+    readingTime: await getPostReadingTime(post),
+  })),
+);
 ---
 
 <!doctype html>

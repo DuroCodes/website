@@ -47,10 +47,9 @@ const metaItem = (label: string, pathData: string) => ({
 
 interface OgOptions {
   title: string;
-  subtitle?: string;
+  subtitle: string;
   date: string;
   readingTime: string;
-  titleSize?: number;
 }
 
 export const renderOgImage = async ({
@@ -58,11 +57,9 @@ export const renderOgImage = async ({
   subtitle,
   date,
   readingTime,
-  titleSize,
 }: OgOptions) => {
   const { satoshi, hack, catDataUri } = await getAssets();
-  const resolvedTitleSize =
-    titleSize ?? (title.length > 26 ? 54 : title.length > 16 ? 64 : 80);
+  const titleSize = title.length > 26 ? 54 : title.length > 16 ? 64 : 80;
 
   const svg = await satori(
     {
@@ -121,7 +118,7 @@ export const renderOgImage = async ({
                   type: "div",
                   props: {
                     style: {
-                      fontSize: `${resolvedTitleSize}px`,
+                      fontSize: `${titleSize}px`,
                       fontWeight: 700,
                       lineHeight: 1.08,
                       letterSpacing: "-0.03em",
@@ -130,7 +127,7 @@ export const renderOgImage = async ({
                     children: title,
                   },
                 },
-                subtitle && {
+                {
                   type: "div",
                   props: {
                     style: {
@@ -160,7 +157,7 @@ export const renderOgImage = async ({
                     children: "durocodes.me",
                   },
                 },
-              ].filter(Boolean),
+              ],
             },
           },
           {

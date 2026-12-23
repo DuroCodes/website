@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ImageMetadata } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { PERSON, SITE_URL } from "../config";
+import { PERSON, QUARTZ_URL, SITE_URL } from "../config";
 import { experience, githubUser, pinnedRepos } from "../data/work";
 import { getPublishedPosts } from "./posts";
 
@@ -14,7 +14,7 @@ export const pageUrl = (site: URL | undefined, pathname: string) => {
   return new URL(normalized, site ?? SITE_URL).href;
 };
 
-// Markdown exports bypass the MDX renderer, so resolve local images to public URLs.
+// markdown exports bypass the mdx renderer, so resolve local images here.
 const blogImages = import.meta.glob<ImageMetadata>("../assets/blog/*", {
   eager: true,
   import: "default",
@@ -77,7 +77,7 @@ export const llmsTxt = async (site: URL | undefined) => {
 
 > Computer science student at East Tennessee State University and full-stack software engineer.
 
-David publishes this site as Duro. He mainly works in TypeScript, Python, and Rust. Email him at david@durocodes.me, or reach him on Discord as _duro.
+David publishes this site as Duro. He mainly works in TypeScript, Python, and Rust. Email him at ${PERSON.email}, or reach him on Discord as _duro.
 
 ## Pages
 
@@ -95,10 +95,10 @@ ${postLinks}
 
 ## Elsewhere
 
-- [GitHub](https://github.com/durocodes): Source code
-- [Discord](https://discord.com/users/283312847478325251): _duro
-- [Last.fm](https://www.last.fm/user/duroo_): Listening history
-- [Quartz](https://quartz.durocodes.me/): Notes
+- [GitHub](${PERSON.github}): Source code
+- [Discord](${PERSON.discord}): _duro
+- [Last.fm](${PERSON.lastfm}): Listening history
+- [Quartz](${QUARTZ_URL}): Notes
 
 ## Optional
 
@@ -149,7 +149,7 @@ David publishes this site as Duro. He mainly works in TypeScript, Python, and Ru
 - GitHub: ${PERSON.github}
 - Resume: ${pageUrl(site, "/resume.pdf")}
 - Last.fm: ${PERSON.lastfm}
-- Notes: https://quartz.durocodes.me/
+- Notes: ${QUARTZ_URL}
 
 ## Home
 

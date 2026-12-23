@@ -22,6 +22,6 @@ export const PERSON = {
   github,
   discord,
   lastfm,
-  sameAs: [github, discord, lastfm, "https://quartz.durocodes.me/"],
+  sameAs: [github, discord, lastfm, QUARTZ_URL],
   knowsAbout: ["TypeScript", "Python", "Rust", "Kotlin"],
 };

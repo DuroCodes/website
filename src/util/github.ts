@@ -9,7 +9,7 @@ const repository = z.object({
 
 export const loadRepoStats = async () => {
   const result = await zodFetch(
-    z.array(z.catch(z.nullable(repository), null)),
+    z.array(z.unknown()),
     "Unable to load GitHub repositories",
     `https://api.github.com/users/${githubUser}/repos?per_page=100&type=owner`,
     { headers: { Accept: "application/vnd.github+json" } },
@@ -18,10 +18,11 @@ export const loadRepoStats = async () => {
   const stars = new Map<string, string>();
   if (!result.ok) return stars;
 
-  for (const repo of result.value) {
-    if (!repo) continue;
+  for (const item of result.value) {
+    const repo = repository.safeParse(item);
+    if (!repo.success) continue;
 
-    stars.set(repo.name, String(repo.stargazers_count));
+    stars.set(repo.data.name, String(repo.data.stargazers_count));
   }
 
   return stars;
