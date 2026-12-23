@@ -97,7 +97,7 @@ const jsonLd = JSON.stringify({
 <ClientRouter />
 
 <!-- Meta Tags -->
-<title>{title}</title>
+<title>{publishedTime ? `duro ⋅ ${title}` : title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
