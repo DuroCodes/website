@@ -189,7 +189,7 @@
 
     ul,
     ol {
-      @apply pl-[1.25em];
+      @apply pl-[1.25em] text-lg leading-normal;
       list-style: revert;
     }
 
