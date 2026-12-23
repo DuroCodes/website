@@ -147,6 +147,11 @@
     @apply rounded bg-surface px-[0.3rem] py-[0.1rem];
   }
 
+  kbd {
+    @apply rounded bg-surface px-[0.3rem] py-[0.1rem] text-sm leading-[1.65];
+    font-family: "Hack", ui-monospace, system-ui, monospace;
+  }
+
   pre {
     @apply rounded-md p-4;
   }

@@ -1,0 +1,58 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: From Arc to Cra
+description: After using Arc for over 3 years, my hand has been forced to move onto Cra.
+pubDate: "2026-12-23"
+---
+
+import Issue from "../../components/Issue.astro";
+import PullRequest from "../../components/PullRequest.astro";
+
+For the past 3 years, I've been using [Arc](https://arc.net/) as my browser; I loved the minimal look and how clean it felt. However, their shutdown on December 22, 2026 has forced me to move over to [Cra](https://crabrowser.app/).
+
+## How I Got Into Arc
+
+I first tried Arc back in high school while trying to bypass the MDM on my school MacBook (I even wrote a [post about it](/blog/arc-installation)). At first, it was mostly just a way to get around their blocklist, but I ended up falling in love with it pretty quickly.
+
+What kept me around for over 3 years was the minimal look. Having everything tucked into a sidebar you can hide with <kbd>⌘S</kbd>, no cluttered tab bar sitting at the top, and Chromium underneath so all my extensions just worked made it hard to go back to a normal browser.
+
+## Trying Out Replacements
+
+Once I heard Arc was shutting down, I went looking for something to replace it. I tried quite a few browsers before landing on Cra.
+
+### Zen
+
+[Zen](https://zen-browser.app/) was the first one I tried since everyone recommends it as the Arc replacement. My main issue is that it's built on Firefox, which I'm just not a fan of, and some of the extensions I rely on weren't supported. The UI was nice at first, too, but it somehow felt like it got worse over time.
+
+### Crest
+
+I tried [Crest](https://crestbrowser.com/) briefly, and it honestly just felt like vibe-coded slop. Not a fan.
+
+### Ardia
+
+[Ardia](https://ardia.dev/) wasn't for me either. It leans way too hard into AI features and feels too much like [Dia](https://www.diabrowser.com/), which I already wasn't a fan of. I just want a clean browser without AI shoved into everything.
+
+### Radian
+
+[Radian](https://radian.to/) is genuinely nice and polished, and you can tell a lot of care went into it. That said, it didn't feel enough like Arc for my personal taste, and I don't love that it isn't open source, especially after just watching Arc get shut down.
+
+## Settling on Cra
+
+Then I found [Cra](https://crabrowser.app/), and it's pretty much perfect, minus a few rough edges.
+
+It feels just like Arc. The minimal layout, the sidebar, the shortcuts, and Chromium under the hood made switching over pretty effortless.
+
+The biggest plus for me, though, is that [Cra is open source](https://github.com/crabrowser/cra). With Arc, if something bothered you or broke, you just had to hope The Browser Company cared enough to fix it.
+
+With Cra, when I ran into a few small quirks myself, I could actually go fix them. So far I've contributed a handful of PRs for things I personally encountered:
+
+- Fixing the <kbd>⌘S</kbd> sidebar slide animation so it stays smooth instead of snapping when a frame stalls (<PullRequest repo="crabrowser/cra" number={1960} />)
+- Making the Settings window float instead of tiling with yabai (<PullRequest repo="crabrowser/cra" number={1961} />)
+- Fixing a bug where screenshots would capture the shadow instead of the browser on yabai (<PullRequest repo="crabrowser/cra" number={1963} />)
+- Keeping "Copy Image" silent like Arc instead of popping up Chrome's stock "Image copied" toast (<PullRequest repo="crabrowser/cra" number={2129} />)
+
+I also requested adding Arc's <kbd>⌘⇧C</kbd> behavior to copy the link in the command bar instead of the current tab (<Issue repo="crabrowser/cra" number={1758} state="closed" />), and it got shipped pretty quickly. Funny enough, that was something I tried requesting in Radian too, where it got turned down.
+
+## Conclusion
+
+It's a bummer seeing Arc shut down after using it every day for over 3 years, especially considering how I ended up finding it in the first place. Still, Cra has made the switch pretty painless, and being open source means I can actually contribute back when I hit a rough edge, which makes it feel a lot safer to stick with long-term.

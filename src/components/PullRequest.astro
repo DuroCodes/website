@@ -1,0 +1,44 @@
+---
+import GitMerge from "@lucide/astro/icons/git-merge";
+import GitPullRequest from "@lucide/astro/icons/git-pull-request";
+import GitPullRequestClosed from "@lucide/astro/icons/git-pull-request-closed";
+import GitPullRequestDraft from "@lucide/astro/icons/git-pull-request-draft";
+
+interface Props {
+  repo: string;
+  number: number;
+  state?: "merged" | "open" | "closed" | "draft";
+}
+
+const states = {
+  merged: { icon: GitMerge, color: "text-accent" },
+  open: {
+    icon: GitPullRequest,
+    color: "text-emerald-600 dark:text-emerald-400",
+  },
+  closed: {
+    icon: GitPullRequestClosed,
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  draft: { icon: GitPullRequestDraft, color: "text-muted" },
+};
+
+const { repo, number, state = "merged" } = Astro.props;
+const { icon: Icon, color } = states[state];
+const href = `https://github.com/${repo}/pull/${number}`;
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex items-baseline gap-[0.18em] no-underline hover:underline",
+    color,
+  ]}
+>
+  <Icon
+    class="size-[0.85em] shrink-0 self-center"
+    stroke-width={2}
+    aria-hidden="true"
+  />
+  <span>#{number}</span>
+</a>

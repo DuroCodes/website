@@ -22,6 +22,19 @@ const blogImages = import.meta.glob<ImageMetadata>("../assets/blog/*", {
 
 const markdownBody = (source: string) =>
   source
+    .replace(/^import\s+.*from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace(
+      /<(PullRequest|Issue)\b([^>]*)\/>/g,
+      (match, tag, attrs: string) => {
+        const repo = attrs.match(/\brepo=["']([^"']+)["']/)?.[1];
+        const number = attrs.match(/\bnumber=\{(\d+)\}/)?.[1];
+        const segment = tag === "Issue" ? "issues" : "pull";
+        return repo && number
+          ? `[#${number}](https://github.com/${repo}/${segment}/${number})`
+          : match;
+      },
+    )
+    .replace(/<kbd>([^<]+)<\/kbd>/g, "`$1`")
     .replace(
       /!\[([^\]]*)\]\(\.\.\/(\.\.\/assets\/blog\/[^)]+)\)/g,
       (match, alt, path) => {
