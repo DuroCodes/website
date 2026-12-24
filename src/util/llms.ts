@@ -34,6 +34,10 @@ const markdownBody = (source: string) =>
           : match;
       },
     )
+    .replace(/<Tweet\b([^>]*)\/>/g, (match, attrs: string) => {
+      const url = attrs.match(/\burl=["']([^"']+)["']/)?.[1];
+      return url ? `[View post on X](${url})` : match;
+    })
     .replace(/<kbd>([^<]+)<\/kbd>/g, "`$1`")
     .replace(
       /!\[([^\]]*)\]\(\.\.\/(\.\.\/assets\/blog\/[^)]+)\)/g,

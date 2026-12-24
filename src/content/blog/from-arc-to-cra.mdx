@@ -1,58 +1,65 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: From Arc to Cra
-description: After using Arc for over 3 years, my hand has been forced to move onto Cra.
+description: Arc's shutdown has led me to look for a new browser, Cra.
 pubDate: "2026-12-23"
 ---
 
 import Issue from "../../components/Issue.astro";
 import PullRequest from "../../components/PullRequest.astro";
+import Tweet from "../../components/Tweet.astro";
 
-For the past 3 years, I've been using [Arc](https://arc.net/) as my browser; I loved the minimal look and how clean it felt. However, their shutdown on December 22, 2026 has forced me to move over to [Cra](https://crabrowser.app/).
+Back in high school, I was finding ways to [get around my school MacBook's MDM](/blog/arc-installation). In order to do this, I was looking into new/obscure web browsers at the time that might not be blocked by their manager. I stumbled upon [Arc](https://arc.net/), which later became my browser of choice for over 3 years and, in my opinion, redefined the feel of web browsers.
 
-## How I Got Into Arc
+The main draw Arc had was how minimalistic it was. You could tuck everything away with <kbd>⌘S</kbd>: no new tab page, no URL/tab bar at the top, just your website, in all its glory. I also loved that it was Chromium-based, so all of my extensions would work perfectly fine.
 
-I first tried Arc back in high school while trying to bypass the MDM on my school MacBook (I even wrote a [post about it](/blog/arc-installation)). At first, it was mostly just a way to get around their blocklist, but I ended up falling in love with it pretty quickly.
+## The Downfall
 
-What kept me around for over 3 years was the minimal look. Having everything tucked into a sidebar you can hide with <kbd>⌘S</kbd>, no cluttered tab bar sitting at the top, and Chromium underneath so all my extensions just worked made it hard to go back to a normal browser.
+When The Browser Company announced Arc 2.0, I was initially excited; who wouldn't want a better version of their favorite product? However, this ended up becoming [Dia](https://diabrowser.com), which shoves AI so aggressively down your throat that you miss everything about Arc.
 
-## Trying Out Replacements
+On October 22, The Browser Company announced Arc's shutdown. I honestly didn't think that they would sunset their browser, but after their [acquisition by Atlassian](https://www.atlassian.com/blog/company-news/atlassian-acquires-the-browser-company) a year prior, it made sense that they would focus on their more profitable product.
 
-Once I heard Arc was shutting down, I went looking for something to replace it. I tried quite a few browsers before landing on Cra.
+## Looking for Alternatives
+
+After I heard the announcement, I went looking for alternatives. I saw this cool browser on X. I really liked the interactions, but it wasn't released yet; thus, I looked at a few other options.
+
+<Tweet url="https://x.com/oleksiibe/status/2100277128172384496" />
 
 ### Zen
 
-[Zen](https://zen-browser.app/) was the first one I tried since everyone recommends it as the Arc replacement. My main issue is that it's built on Firefox, which I'm just not a fan of, and some of the extensions I rely on weren't supported. The UI was nice at first, too, but it somehow felt like it got worse over time.
+[Zen](https://zen-browser.app/) was the first alternative I tried; at the time, it was sort of the de facto "replacement" for Arc. I liked how open it was, and the [mods store](https://zen-browser.app/mods/) was (and still is) a really cool feature to have in a browser. However, it was based on Firefox, so only some of my favorite extensions would work, and their UI somehow got worse over time, including weird contrast issues.
+
+### Aside
+
+[Aside](https://aside.com/) seemed promising; the UI was super clean, but the AI features were way too aggressive, and there was no way to disable the URL bar, much like Dia.
 
 ### Crest
 
-I tried [Crest](https://crestbrowser.com/) briefly, and it honestly just felt like vibe-coded slop. Not a fan.
+I tried [Crest](https://crestbrowser.com) for about 5 minutes before I decided it wasn't for me. You couldn't customize your theme without creating a "flag", which was really awful UX, in my opinion. It also felt like vibe-coded slop, so I ended up uninstalling.
 
 ### Ardia
 
-[Ardia](https://ardia.dev/) wasn't for me either. It leans way too hard into AI features and feels too much like [Dia](https://www.diabrowser.com/), which I already wasn't a fan of. I just want a clean browser without AI shoved into everything.
+[Ardia](https://ardia.dev/) wasn't for me either; it had the same issues as Dia, including too much focus on AI features that I'd never use. The UI also borrowed too many elements from Dia, so I wasn't really too much of a fan. This one was going to be a potential option for me, if I couldn't find anything else I liked more, though.
 
 ### Radian
 
-[Radian](https://radian.to/) is genuinely nice and polished, and you can tell a lot of care went into it. That said, it didn't feel enough like Arc for my personal taste, and I don't love that it isn't open source, especially after just watching Arc get shut down.
+The cool browser I mentioned previously was [Radian](https://radian.to/). It finally got released (in beta, at least), and I thought it was a pretty good fit for me. It didn't really feel like Arc, though, and I wanted something that was as close to Arc as possible. I'm also not a fan that it's closed source, especially after seeing Arc get shut down without people being able to contribute or take over the project.
+
+I wanted to get Arc's <kbd>⌘⇧C</kbd> behavior to copy the link in the command bar instead of the current tab, but no one really cared about it like I did, so it got turned down. Since Radian was closed source, I wasn't able to implement it myself, even if it were to get denied.
 
 ## Settling on Cra
 
-Then I found [Cra](https://crabrowser.app/), and it's pretty much perfect, minus a few rough edges.
+Then I found [Cra](https://crabrowser.app/), and it's pretty perfect, minus a few rough edges. Thankfully, Cra is open source, so I can actually fix the issues I ran into! I've already made a few contributions to the project, and I plan on contributing more in the future whenever I run into any issues (I haven't found any more (yet)).
 
-It feels just like Arc. The minimal layout, the sidebar, the shortcuts, and Chromium under the hood made switching over pretty effortless.
+Here are some of the things I've contributed to Cra so far:
 
-The biggest plus for me, though, is that [Cra is open source](https://github.com/crabrowser/cra). With Arc, if something bothered you or broke, you just had to hope The Browser Company cared enough to fix it.
+- Fixed the <kbd>⌘S</kbd> sidebar slide animation so it slides properly instead of jerking (<PullRequest repo="crabrowser/cra" number={1960} />)
+- Made the Settings window float instead of tiling with yabai (<PullRequest repo="crabrowser/cra" number={1961} />)
+- Fixed screenshots capturing only the shadow instead of the browser on yabai (<PullRequest repo="crabrowser/cra" number={1963} />)
+- Removed the default Chrome "Image Copied" notification toast (<PullRequest repo="crabrowser/cra" number={2129} />)
 
-With Cra, when I ran into a few small quirks myself, I could actually go fix them. So far I've contributed a handful of PRs for things I personally encountered:
-
-- Fixing the <kbd>⌘S</kbd> sidebar slide animation so it stays smooth instead of snapping when a frame stalls (<PullRequest repo="crabrowser/cra" number={1960} />)
-- Making the Settings window float instead of tiling with yabai (<PullRequest repo="crabrowser/cra" number={1961} />)
-- Fixing a bug where screenshots would capture the shadow instead of the browser on yabai (<PullRequest repo="crabrowser/cra" number={1963} />)
-- Keeping "Copy Image" silent like Arc instead of popping up Chrome's stock "Image copied" toast (<PullRequest repo="crabrowser/cra" number={2129} />)
-
-I also requested adding Arc's <kbd>⌘⇧C</kbd> behavior to copy the link in the command bar instead of the current tab (<Issue repo="crabrowser/cra" number={1758} state="closed" />), and it got shipped pretty quickly. Funny enough, that was something I tried requesting in Radian too, where it got turned down.
+I also requested adding Arc's <kbd>⌘⇧C</kbd> behavior to copy the link in the command bar instead of the current tab (<Issue repo="crabrowser/cra" number={1758} state="closed" />), and it got shipped in like a day; it was really cool to see such a quick turnaround. It's a pretty big deal to me, as I use that shortcut every day (and Zen didn't have it either).
 
 ## Conclusion
 
-It's a bummer seeing Arc shut down after using it every day for over 3 years, especially considering how I ended up finding it in the first place. Still, Cra has made the switch pretty painless, and being open source means I can actually contribute back when I hit a rough edge, which makes it feel a lot safer to stick with long-term.
+Cra is a great browser, and I'm super grateful to Victor for creating it and continuing the legacy of Arc. I'm excited to see where it goes, and I'm proud to be a part of the community and call Cra my new favorite browser!
